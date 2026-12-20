@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "generated_at": "2026-12-20T13:23:29+00:00",
+    "users": 30,
+    "duration_s": 45,
+    "machine": "Darwin arm64, Python 3.11.15",
+    "api_workers": 1,
+    "note": "Local single-machine run (API, PostgreSQL, Redis and Locust on one host). Absolute numbers depend on hardware; the comparison is the point."
+  },
+  "runs": [
+    {
+      "label": "cache_off",
+      "cache_enabled": false,
+      "stats": {
+        "GET /alerts": {
+          "requests": 214,
+          "failures": 0,
+          "p50_ms": 12.0,
+          "p95_ms": 21.0,
+          "rps": 4.96,
+          "error_rate": 0.0
+        },
+        "GET /analytics/downtime": {
+          "requests": 232,
+          "failures": 0,
+          "p50_ms": 16.0,
+          "p95_ms": 29.0,
+          "rps": 5.38,
+          "error_rate": 0.0
+        },
+        "GET /analytics/overview": {
+          "requests": 444,
+          "failures": 0,
+          "p50_ms": 18.0,
+          "p95_ms": 29.0,
+          "rps": 10.29,
+          "error_rate": 0.0
+        },
+        "GET /equipment": {
+          "requests": 334,
+          "failures": 0,
+          "p50_ms": 18.0,
+          "p95_ms": 33.0,
+          "rps": 7.74,
+          "error_rate": 0.0
+        },
+        "GET /equipment/{id}/sensors": {
+          "requests": 220,
+          "failures": 0,
+          "p50_ms": 19.0,
+          "p95_ms": 32.0,
+          "rps": 5.1,
+          "error_rate": 0.0
+        },
+        "GET /work-orders": {
+          "requests": 217,
+          "failures": 0,
+          "p50_ms": 14.0,
+          "p95_ms": 25.0,
+          "rps": 5.03,
+          "error_rate": 0.0
+        },
+        "POST /sensors/ingest": {
+          "requests": 251,
+          "failures": 0,
+          "p50_ms": 26.0,
+          "p95_ms": 44.0,
+          "rps": 5.82,
+          "error_rate": 0.0
+        },
+        "Aggregated": {
+          "requests": 1912,
+          "failures": 0,
+          "p50_ms": 18.0,
+          "p95_ms": 33.0,
+          "rps": 44.32,
+          "error_rate": 0.0
+        }
+      }
+    },
+    {
+      "label": "cache_on",
+      "cache_enabled": true,
+      "stats": {
+        "GET /alerts": {
+          "requests": 222,
+          "failures": 0,
+          "p50_ms": 13.0,
+          "p95_ms": 25.0,
+          "rps": 5.03,
+          "error_rate": 0.0
+        },
+        "GET /analytics/downtime": {
+          "requests": 215,
+          "failures": 0,
+          "p50_ms": 11.0,
+          "p95_ms": 21.0,
+          "rps": 4.87,
+          "error_rate": 0.0
+        },
+        "GET /analytics/overview": {
+          "requests": 427,
+          "failures": 0,
+          "p50_ms": 11.0,
+          "p95_ms": 23.0,
+          "rps": 9.68,
+          "error_rate": 0.0
+        },
+        "GET /equipment": {
+          "requests": 341,
+          "failures": 0,
+          "p50_ms": 21.0,
+          "p95_ms": 35.0,
+          "rps": 7.73,
+          "error_rate": 0.0
+        },
+        "GET /equipment/{id}/sensors": {
+          "requests": 228,
+          "failures": 0,
+          "p50_ms": 21.0,
+          "p95_ms": 36.0,
+          "rps": 5.17,
+          "error_rate": 0.0
+        },
+        "GET /work-orders": {
+          "requests": 235,
+          "failures": 0,
+          "p50_ms": 15.0,
+          "p95_ms": 30.0,
+          "rps": 5.33,
+          "error_rate": 0.0
+        },
+        "POST /sensors/ingest": {
+          "requests": 261,
+          "failures": 0,
+          "p50_ms": 27.0,
+          "p95_ms": 46.0,
+          "rps": 5.92,
+          "error_rate": 0.0
+        },
+        "Aggregated": {
+          "requests": 1929,
+          "failures": 0,
+          "p50_ms": 17.0,
+          "p95_ms": 35.0,
+          "rps": 43.73,
+          "error_rate": 0.0
+        }
+      }
+    }
+  ]
+}
