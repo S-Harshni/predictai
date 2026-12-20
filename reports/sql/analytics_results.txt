@@ -1,0 +1,141 @@
+-- Generated 2026-12-20T13:36Z from database/analytics/analytics_queries.sql on the seeded demo database.
+-- Telemetry: NASA C-MAPSS FD001 (benchmark). Maintenance, failures, parts, costs: SYNTHETIC.
+
+== Q1. Rolling 10-cycle mean temperature (T50) per asset: window frame over the typed view
+ asset_tag | cycle | temperature_degr | rolling_mean_10 | deviation 
+-----------+-------+------------------+-----------------+-----------
+ EQ-101    |   196 |          1417.17 |         1419.93 |     -2.76
+ EQ-101    |   195 |          1421.46 |         1420.63 |      0.83
+ EQ-101    |   194 |          1413.48 |         1420.03 |     -6.55
+ EQ-101    |   193 |          1417.32 |         1420.17 |     -2.85
+ EQ-101    |   192 |          1420.80 |         1420.86 |     -0.06
+ EQ-101    |   191 |          1427.16 |         1420.48 |      6.68
+ EQ-101    |   190 |          1420.37 |         1419.39 |      0.98
+ EQ-101    |   189 |          1424.09 |         1418.94 |      5.15
+ EQ-101    |   188 |          1420.69 |         1417.76 |      2.93
+ EQ-101    |   187 |          1416.75 |         1417.38 |     -0.63
+(10 rows)
+
+== Q2. Temperature drift per asset: first vs last 20 cycles (CTE + window ranking)
+ asset_tag | cycles | early_mean | recent_mean | drift_degr | drift_rank 
+-----------+--------+------------+-------------+------------+------------
+ EQ-101    |    196 |    1397.79 |     1418.71 |      20.92 |          1
+ EQ-102    |    155 |    1400.62 |     1415.82 |      15.20 |          2
+ EQ-107    |    182 |    1393.83 |     1407.37 |      13.53 |          3
+ EQ-103    |    140 |    1405.08 |     1416.65 |      11.57 |          4
+ EQ-106    |    126 |    1398.84 |     1407.88 |       9.04 |          5
+ EQ-105    |    106 |    1399.21 |     1408.06 |       8.85 |          6
+ EQ-116    |    188 |    1398.14 |     1405.49 |       7.35 |          7
+ EQ-110    |    157 |    1404.31 |     1411.46 |       7.15 |          8
+ EQ-121    |    136 |    1405.24 |     1411.73 |       6.50 |          9
+ EQ-117    |    114 |    1394.34 |     1400.71 |       6.38 |         10
+(10 rows)
+
+== Q3. Failures and downtime by asset (JOINs + aggregation), synthetic history
+ asset_tag | equipment_type  |   facility   | failures | downtime_hours | last_failure 
+-----------+-----------------+--------------+----------+----------------+--------------
+ EQ-118    | Turbofan engine | North Hangar |        4 |          175.3 | 2026-11-21
+ EQ-115    | Turbofan engine | South Hangar |        3 |          224.4 | 2026-09-27
+ EQ-120    | Turbofan engine | South Hangar |        2 |           88.0 | 2026-09-10
+ EQ-125    | Turbofan engine | South Hangar |        1 |           90.4 | 2026-08-01
+ EQ-114    | Turbofan engine | South Hangar |        1 |           90.3 | 2026-11-24
+ EQ-121    | Turbofan engine | North Hangar |        1 |           77.5 | 2026-07-15
+ EQ-122    | Turbofan engine | North Hangar |        1 |           74.0 | 2026-06-30
+ EQ-109    | Turbofan engine | South Hangar |        1 |           58.6 | 2026-10-20
+ EQ-101    | Turbofan engine | North Hangar |        1 |           54.6 | 2026-10-13
+ EQ-105    | Turbofan engine | South Hangar |        1 |           52.8 | 2026-08-19
+(10 rows)
+
+== Q4. Mean time between failures per asset (LAG over each asset's failure sequence)
+ asset_tag | failures | mtbf_days 
+-----------+----------+-----------
+ EQ-120    |        2 |       4.3
+ EQ-115    |        3 |      34.0
+ EQ-118    |        4 |      36.2
+(3 rows)
+
+== Q5. Monthly maintenance cost by type with a running total (date_trunc + cumulative window)
+   month    | maintenance_type | jobs | cost  | running_cost 
+------------+------------------+------+-------+--------------
+ 2026-12-01 | CORRECTIVE       |    1 |  3701 |        72603
+ 2026-12-01 | PREDICTIVE       |    1 |   180 |          180
+ 2026-12-01 | PREVENTIVE       |    5 |  4533 |        71897
+ 2026-11-01 | CORRECTIVE       |    3 |  8906 |        68903
+ 2026-11-01 | PREVENTIVE       |   19 | 20406 |        67364
+ 2026-10-01 | CORRECTIVE       |    4 |  8752 |        59997
+ 2026-10-01 | PREVENTIVE       |   13 | 10418 |        46958
+ 2026-09-01 | CORRECTIVE       |    4 | 10196 |        51245
+ 2026-09-01 | PREVENTIVE       |   15 | 13901 |        36541
+ 2026-08-01 | CORRECTIVE       |    4 | 14200 |        41049
+ 2026-08-01 | PREVENTIVE       |   24 | 21664 |        22639
+ 2026-07-01 | CORRECTIVE       |    7 | 22485 |        26849
+(12 rows)
+
+== Q6. Planned vs unplanned share and MTTR by facility (conditional aggregation)
+   facility   | jobs | planned_pct | mttr_hours 
+--------------+------+-------------+------------
+ North Hangar |   59 |        79.7 |      16.31
+ South Hangar |   43 |        72.1 |      18.43
+(2 rows)
+
+== Q7. Current risk ranking with the latest prediction and open work (view + correlated subquery)
+ asset_tag | cycle | failure_probability | rul_cycles | risk_level | open_work_orders 
+-----------+-------+---------------------+------------+------------+------------------
+ EQ-101    |   192 |               1.000 |       17.1 | CRITICAL   |                0
+ EQ-103    |   136 |               0.999 |       24.3 | CRITICAL   |                1
+ EQ-102    |   151 |               0.993 |       30.0 | CRITICAL   |                1
+ EQ-104    |   111 |               0.170 |       43.3 | LOW        |                0
+ EQ-107    |   178 |               0.043 |       39.0 | WARNING    |                0
+ EQ-108    |   135 |               0.004 |       52.5 | LOW        |                0
+ EQ-106    |   122 |               0.002 |       52.5 | LOW        |                0
+ EQ-105    |   106 |               0.001 |       54.1 | LOW        |                0
+ EQ-111    |   129 |               0.000 |       62.4 | LOW        |                0
+ EQ-121    |   131 |               0.000 |       77.8 | LOW        |                0
+(10 rows)
+
+== Q8. Parts below reorder level and their committed demand (JOIN + aggregation over the ledger)
+ sku | name | quantity_on_hand | quantity_reserved | available | reorder_level | consumed_to_date 
+-----+------+------------------+-------------------+-----------+---------------+------------------
+(0 rows)
+
+== Q9. Transactional reservation: lock the row, check availability, update stock, all or nothing (rolled back)
+BEGIN
+                  id                  |    sku     | available 
+--------------------------------------+------------+-----------
+ 4d2516b7-6d0e-4bba-9b50-c5117472be04 | FLT-OIL-12 |        35
+(1 row)
+
+    sku     | quantity_on_hand | quantity_reserved 
+------------+------------------+-------------------
+ FLT-OIL-12 |               35 |                 1
+(1 row)
+
+UPDATE 1
+ROLLBACK
+== Q10. EXPLAIN ANALYZE: latest readings for one asset use the (equipment_id, cycle DESC) index
+                                             QUERY PLAN                                              
+-----------------------------------------------------------------------------------------------------
+ Limit (actual rows=50 loops=1)
+   Buffers: shared hit=18
+   InitPlan 1 (returns $0)
+     ->  Seq Scan on equipment (actual rows=1 loops=1)
+           Filter: ((asset_tag)::text = 'EQ-101'::text)
+           Rows Removed by Filter: 31
+           Buffers: shared hit=3
+   ->  Index Scan using ix_readings_equipment_cycle_desc on sensor_readings (actual rows=50 loops=1)
+         Index Cond: (equipment_id = $0)
+         Buffers: shared hit=18
+(10 rows)
+
+== Q11. EXPLAIN ANALYZE: open alerts for a facility use the (facility_id, status, created_at DESC) index
+                                        QUERY PLAN                                         
+-------------------------------------------------------------------------------------------
+ Limit (actual rows=3 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Seq Scan on equipment (actual rows=1 loops=1)
+           Filter: ((asset_tag)::text = 'EQ-101'::text)
+           Rows Removed by Filter: 31
+   ->  Index Scan using ix_alert_facility_status_created on alerts (actual rows=3 loops=1)
+         Index Cond: ((facility_id = $0) AND ((status)::text = 'OPEN'::text))
+(7 rows)
+

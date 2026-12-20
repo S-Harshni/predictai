@@ -1,0 +1,7 @@
+-- Generated 2026-12-20T13:36Z from database/analytics/kpis.sql (synthetic maintenance history).
+
+ asset_count | asset_hours | failures | downtime_hours | mtbf_hours | mttr_hours | availability | maintenance_cost 
+-------------+-------------+----------+----------------+------------+------------+--------------+------------------
+          32 |    138240.0 |       24 |         2414.9 |     5659.4 |      52.15 |       0.9825 |        144680.63
+(1 row)
+
