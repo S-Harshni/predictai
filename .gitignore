@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+# Node
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+# Secrets and local config
+.env
+.env.*
+!.env.example
+# Data: raw downloads and generated data are reproducible from scripts/ (see data/README.md)
+data/raw/**
+!data/raw/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+data/synthetic/**
+!data/synthetic/.gitkeep
+# Runtime output
+storage/
+*.log
+.DS_Store
+# Model artifacts (~7 MB) in machine_learning/artifacts are committed so a clone can serve predictions; scripts/train.py rebuilds them.
+
+# Raw Locust CSVs (the comparison .md/.json are kept)
+reports/benchmarks/locust_*

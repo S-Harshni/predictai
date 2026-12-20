@@ -1,0 +1,15 @@
+# Build context for backend/Dockerfile (repository root). The image needs only backend/; artifacts are mounted.
+.git
+.venv
+.env
+.env.*
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+.ruff_cache
+frontend
+data
+storage
+reports
+docs
+machine_learning/notebooks

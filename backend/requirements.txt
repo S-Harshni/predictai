@@ -1,0 +1,23 @@
+# API + worker runtime (pinned). Inference libraries are included because the API/worker load model artifacts.
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+pydantic-settings==2.7.0
+email-validator==2.2.0
+SQLAlchemy==2.0.36
+alembic==1.14.0
+psycopg[binary]==3.2.3
+redis==5.2.1
+celery==5.4.0
+kombu==5.4.2
+PyJWT==2.10.1
+argon2-cffi==23.1.0
+python-multipart==0.0.20
+numpy==2.0.2
+pandas==2.2.3
+scikit-learn==1.5.2
+xgboost==2.1.3
+joblib==1.4.2
+shap==0.46.0
+tensorflow-cpu==2.18.0; sys_platform == "linux"
+tensorflow==2.18.0; sys_platform == "darwin"
