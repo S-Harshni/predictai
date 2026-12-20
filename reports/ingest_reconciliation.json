@@ -1,0 +1,231 @@
+{
+  "generated_at": "2026-12-20T13:41:55.088047+00:00",
+  "holdback_cycles": 15,
+  "assets": [
+    {
+      "asset_tag": "B-201",
+      "unit": 1,
+      "expected_at_least": 16,
+      "stored": 16,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "B-202",
+      "unit": 2,
+      "expected_at_least": 34,
+      "stored": 34,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "B-203",
+      "unit": 3,
+      "expected_at_least": 111,
+      "stored": 111,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-106",
+      "unit": 18,
+      "expected_at_least": 118,
+      "stored": 118,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-121",
+      "unit": 30,
+      "expected_at_least": 128,
+      "stored": 128,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-119",
+      "unit": 9,
+      "expected_at_least": 40,
+      "stored": 40,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-116",
+      "unit": 13,
+      "expected_at_least": 180,
+      "stored": 180,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-103",
+      "unit": 66,
+      "expected_at_least": 132,
+      "stored": 132,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-118",
+      "unit": 33,
+      "expected_at_least": 35,
+      "stored": 35,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-102",
+      "unit": 82,
+      "expected_at_least": 147,
+      "stored": 147,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-120",
+      "unit": 75,
+      "expected_at_least": 73,
+      "stored": 73,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-105",
+      "unit": 37,
+      "expected_at_least": 106,
+      "stored": 106,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-111",
+      "unit": 27,
+      "expected_at_least": 125,
+      "stored": 125,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-112",
+      "unit": 50,
+      "expected_at_least": 59,
+      "stored": 59,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-117",
+      "unit": 54,
+      "expected_at_least": 106,
+      "stored": 106,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-113",
+      "unit": 16,
+      "expected_at_least": 98,
+      "stored": 98,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-123",
+      "unit": 12,
+      "expected_at_least": 202,
+      "stored": 202,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-104",
+      "unit": 36,
+      "expected_at_least": 111,
+      "stored": 111,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-110",
+      "unit": 84,
+      "expected_at_least": 157,
+      "stored": 157,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-124",
+      "unit": 73,
+      "expected_at_least": 97,
+      "stored": 97,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-109",
+      "unit": 72,
+      "expected_at_least": 116,
+      "stored": 116,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-125",
+      "unit": 83,
+      "expected_at_least": 58,
+      "stored": 58,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-115",
+      "unit": 48,
+      "expected_at_least": 63,
+      "stored": 63,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-114",
+      "unit": 29,
+      "expected_at_least": 156,
+      "stored": 156,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-101",
+      "unit": 34,
+      "expected_at_least": 188,
+      "stored": 188,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-122",
+      "unit": 71,
+      "expected_at_least": 53,
+      "stored": 53,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-108",
+      "unit": 46,
+      "expected_at_least": 131,
+      "stored": 131,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    },
+    {
+      "asset_tag": "EQ-107",
+      "unit": 52,
+      "expected_at_least": 174,
+      "stored": 174,
+      "duplicate_cycles": 0,
+      "status": "ok"
+    }
+  ],
+  "status": "ok"
+}
