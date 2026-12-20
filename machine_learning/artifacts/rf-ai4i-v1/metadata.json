@@ -1,0 +1,26 @@
+{
+  "version": "rf-ai4i-v1",
+  "task": "ai4i_failure",
+  "algorithm": "random_forest",
+  "params": {
+    "min_samples_leaf": 5,
+    "max_features": 0.5
+  },
+  "feature_schema": {
+    "version": "ai4i_features_v1",
+    "features": [
+      "type_code",
+      "air_temperature_k",
+      "process_temperature_k",
+      "rotational_speed_rpm",
+      "torque_nm",
+      "tool_wear_min",
+      "temp_diff_k",
+      "power_w"
+    ]
+  },
+  "checksum": "811bde732e9b4e776ba327969fb957571a2a7f9f28bf036d867aded3fba9ba91",
+  "files": [
+    "model.joblib"
+  ]
+}

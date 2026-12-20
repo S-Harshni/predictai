@@ -1,0 +1,25 @@
+{
+  "version": "logreg-ai4i-v1",
+  "task": "ai4i_failure",
+  "algorithm": "logreg",
+  "params": {
+    "C": 0.1
+  },
+  "feature_schema": {
+    "version": "ai4i_features_v1",
+    "features": [
+      "type_code",
+      "air_temperature_k",
+      "process_temperature_k",
+      "rotational_speed_rpm",
+      "torque_nm",
+      "tool_wear_min",
+      "temp_diff_k",
+      "power_w"
+    ]
+  },
+  "checksum": "2dbbfda0f6298c4388a71f3f23e80f3cdc0cb2214bac6eac26e4ea1e5873b22c",
+  "files": [
+    "model.joblib"
+  ]
+}

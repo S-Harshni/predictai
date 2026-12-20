@@ -1,0 +1,234 @@
+{
+  "engines": 15,
+  "split": "policy_holdout (training-file engines never used for fitting, selection or threshold tuning)",
+  "models": {
+    "failure_30": "logreg",
+    "rul": "xgboost"
+  },
+  "assumptions": {
+    "lead_time_cycles": 5,
+    "unplanned_downtime_hours": 72.0,
+    "planned_downtime_hours": 16.0,
+    "unplanned_repair_cost": 60000.0,
+    "planned_repair_cost": 20000.0,
+    "downtime_cost_per_hour": 1000.0
+  },
+  "reactive": {
+    "failures": 15,
+    "planned": 0,
+    "downtime_hours": 1080.0,
+    "cost": 1980000.0,
+    "mean_wasted_cycles": 0.0
+  },
+  "predictive": {
+    "failures": 0,
+    "planned": 15,
+    "downtime_hours": 240.0,
+    "cost": 540000.0,
+    "mean_wasted_cycles": 26.5
+  },
+  "predictive_engines": [
+    {
+      "unit": 9,
+      "outcome": "planned",
+      "alert_cycle": 171,
+      "wasted_cycles": 25,
+      "life": 201
+    },
+    {
+      "unit": 13,
+      "outcome": "planned",
+      "alert_cycle": 139,
+      "wasted_cycles": 19,
+      "life": 163
+    },
+    {
+      "unit": 14,
+      "outcome": "planned",
+      "alert_cycle": 152,
+      "wasted_cycles": 23,
+      "life": 180
+    },
+    {
+      "unit": 15,
+      "outcome": "planned",
+      "alert_cycle": 175,
+      "wasted_cycles": 27,
+      "life": 207
+    },
+    {
+      "unit": 20,
+      "outcome": "planned",
+      "alert_cycle": 204,
+      "wasted_cycles": 25,
+      "life": 234
+    },
+    {
+      "unit": 23,
+      "outcome": "planned",
+      "alert_cycle": 133,
+      "wasted_cycles": 30,
+      "life": 168
+    },
+    {
+      "unit": 36,
+      "outcome": "planned",
+      "alert_cycle": 124,
+      "wasted_cycles": 29,
+      "life": 158
+    },
+    {
+      "unit": 37,
+      "outcome": "planned",
+      "alert_cycle": 143,
+      "wasted_cycles": 22,
+      "life": 170
+    },
+    {
+      "unit": 42,
+      "outcome": "planned",
+      "alert_cycle": 170,
+      "wasted_cycles": 21,
+      "life": 196
+    },
+    {
+      "unit": 48,
+      "outcome": "planned",
+      "alert_cycle": 199,
+      "wasted_cycles": 27,
+      "life": 231
+    },
+    {
+      "unit": 54,
+      "outcome": "planned",
+      "alert_cycle": 217,
+      "wasted_cycles": 35,
+      "life": 257
+    },
+    {
+      "unit": 65,
+      "outcome": "planned",
+      "alert_cycle": 123,
+      "wasted_cycles": 25,
+      "life": 153
+    },
+    {
+      "unit": 66,
+      "outcome": "planned",
+      "alert_cycle": 164,
+      "wasted_cycles": 33,
+      "life": 202
+    },
+    {
+      "unit": 67,
+      "outcome": "planned",
+      "alert_cycle": 278,
+      "wasted_cycles": 30,
+      "life": 313
+    },
+    {
+      "unit": 78,
+      "outcome": "planned",
+      "alert_cycle": 200,
+      "wasted_cycles": 26,
+      "life": 231
+    }
+  ],
+  "downtime_reduction": 0.7778,
+  "miss_rate_ci95": [
+    0.0,
+    0.218
+  ],
+  "downtime_reduction_ci95": [
+    0.6082,
+    0.7778
+  ],
+  "scenarios": {
+    "critical_lead0": {
+      "failures": 0,
+      "planned": 15,
+      "downtime_hours": 240.0,
+      "cost": 540000.0,
+      "mean_wasted_cycles": 31.5,
+      "trigger": "CRITICAL",
+      "lead_time_cycles": 0
+    },
+    "critical_lead5": {
+      "failures": 0,
+      "planned": 15,
+      "downtime_hours": 240.0,
+      "cost": 540000.0,
+      "mean_wasted_cycles": 26.5,
+      "trigger": "CRITICAL",
+      "lead_time_cycles": 5
+    },
+    "critical_lead10": {
+      "failures": 0,
+      "planned": 15,
+      "downtime_hours": 240.0,
+      "cost": 540000.0,
+      "mean_wasted_cycles": 21.5,
+      "trigger": "CRITICAL",
+      "lead_time_cycles": 10
+    },
+    "critical_lead20": {
+      "failures": 0,
+      "planned": 15,
+      "downtime_hours": 240.0,
+      "cost": 540000.0,
+      "mean_wasted_cycles": 11.5,
+      "trigger": "CRITICAL",
+      "lead_time_cycles": 20
+    },
+    "warning_lead0": {
+      "failures": 0,
+      "planned": 15,
+      "downtime_hours": 240.0,
+      "cost": 540000.0,
+      "mean_wasted_cycles": 41.8,
+      "trigger": "WARNING",
+      "lead_time_cycles": 0
+    },
+    "warning_lead5": {
+      "failures": 0,
+      "planned": 15,
+      "downtime_hours": 240.0,
+      "cost": 540000.0,
+      "mean_wasted_cycles": 36.8,
+      "trigger": "WARNING",
+      "lead_time_cycles": 5
+    },
+    "warning_lead10": {
+      "failures": 0,
+      "planned": 15,
+      "downtime_hours": 240.0,
+      "cost": 540000.0,
+      "mean_wasted_cycles": 31.8,
+      "trigger": "WARNING",
+      "lead_time_cycles": 10
+    },
+    "warning_lead20": {
+      "failures": 0,
+      "planned": 15,
+      "downtime_hours": 240.0,
+      "cost": 540000.0,
+      "mean_wasted_cycles": 21.8,
+      "trigger": "WARNING",
+      "lead_time_cycles": 20
+    }
+  },
+  "cost_sensitivity": {
+    "unplanned_to_planned_cost_ratio_1.5": {
+      "reactive": 1530000.0,
+      "predictive": 540000.0
+    },
+    "unplanned_to_planned_cost_ratio_3.0": {
+      "reactive": 1980000.0,
+      "predictive": 540000.0
+    },
+    "unplanned_to_planned_cost_ratio_5.0": {
+      "reactive": 2580000.0,
+      "predictive": 540000.0
+    }
+  }
+}

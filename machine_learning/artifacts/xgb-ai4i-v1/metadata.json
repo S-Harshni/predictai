@@ -1,0 +1,27 @@
+{
+  "version": "xgb-ai4i-v1",
+  "task": "ai4i_failure",
+  "algorithm": "xgboost",
+  "params": {
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "reg_lambda": 10.0
+  },
+  "feature_schema": {
+    "version": "ai4i_features_v1",
+    "features": [
+      "type_code",
+      "air_temperature_k",
+      "process_temperature_k",
+      "rotational_speed_rpm",
+      "torque_nm",
+      "tool_wear_min",
+      "temp_diff_k",
+      "power_w"
+    ]
+  },
+  "checksum": "14c343b6da35a2b03b1be56626477748831a2296df251312fc02b1e15604c009",
+  "files": [
+    "model.joblib"
+  ]
+}

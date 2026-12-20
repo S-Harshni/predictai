@@ -1,0 +1,92 @@
+{
+  "xgboost_failure_30": {
+    "s11_slope30": 0.845584,
+    "s13_slope30": 0.698564,
+    "s17_mean10": 0.502431,
+    "s4_mean5": 0.480338,
+    "cycle": 0.399994,
+    "s3_mean10": 0.3607,
+    "s8_slope30": 0.354683,
+    "s15_mean10": 0.33111,
+    "s9_std30": 0.317806,
+    "s2_min5": 0.313897,
+    "s2_min10": 0.264163,
+    "s12_slope30": 0.249701,
+    "s4": 0.247079,
+    "s11_mean5": 0.238617,
+    "s7_std30": 0.235232,
+    "s4_slope30": 0.216487,
+    "s12_std30": 0.215328,
+    "s14_std30": 0.212112,
+    "s9_slope30": 0.206431,
+    "s15_slope30": 0.198666
+  },
+  "xgboost_rul": {
+    "s4_mean10": 4.447033,
+    "s2_mean10": 4.098228,
+    "cycle": 3.815517,
+    "s11_slope30": 3.791286,
+    "s15_mean10": 3.611881,
+    "s4_mean5": 2.983369,
+    "s12_slope30": 2.411932,
+    "s3_mean10": 2.276515,
+    "s14_slope30": 1.92605,
+    "s13_slope30": 1.736975,
+    "s8_slope30": 1.698241,
+    "s4_slope30": 1.639879,
+    "s7_slope30": 1.444157,
+    "s15_slope30": 1.438096,
+    "s17_mean10": 1.432804,
+    "s9_slope30": 1.358898,
+    "s20_slope30": 1.143349,
+    "s21_slope30": 1.003946,
+    "s14_std30": 0.762756,
+    "s9_std30": 0.715408
+  },
+  "example_explanation": [
+    {
+      "feature": "s9_std30",
+      "value": 20.3909,
+      "contribution": 0.8348
+    },
+    {
+      "feature": "s11_slope30",
+      "value": 0.0131,
+      "contribution": 0.8187
+    },
+    {
+      "feature": "s14_std30",
+      "value": 18.5402,
+      "contribution": 0.531
+    },
+    {
+      "feature": "s4_slope30",
+      "value": 0.4531,
+      "contribution": 0.4851
+    },
+    {
+      "feature": "s17_mean10",
+      "value": 395.0,
+      "contribution": 0.4595
+    },
+    {
+      "feature": "s13_slope30",
+      "value": 0.0021,
+      "contribution": 0.4159
+    },
+    {
+      "feature": "s8_slope30",
+      "value": 0.003,
+      "contribution": 0.367
+    },
+    {
+      "feature": "s2_slope30",
+      "value": 0.0239,
+      "contribution": 0.3499
+    },
+    {
+      "feature": "(base value)",
+      "contribution": 0.187
+    }
+  ]
+}
